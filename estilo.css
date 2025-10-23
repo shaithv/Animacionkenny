@@ -1,0 +1,63 @@
+/* Aquí le vas a dar un color de fondo y un color al borde */
+:root {
+  --background: rgb(0, 0, 0);
+  --dark: rgb(234, 234, 234);
+}
+
+/* Estilo para toda la página */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box; /* Calcula las medidas del elemento */
+}
+
+.contenedor {
+  background: var(--background); /* Usa la variable del root para el fondo */
+  /* Si quieres cambiar el color de muchos lugares solo es necesario cambiarlo en el :root */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.box-liquid {
+  position: relative;
+  background: var(--background);
+  border: 0.25rem solid var(--dark); /* Usa la variable --dark para el borde */
+  width: 20rem;
+  height: 30rem;
+  outline: 0;
+  overflow: hidden;
+}
+
+/* Animación o imagen dentro del contenedor */
+.box-liquid::before {
+  content: url(gif\ kenny.gif);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.box-liquid::after {
+    content: "";
+    position: absolute;
+    background: var(--background);
+    height: 200%;
+    width: 200%;
+    bottom: -50%;
+    left: -50%;
+    border-radius: 40%;
+    animation: spin 10s ease-out infinite;
+}
+
+/*keyframes define los pasos que seguirá un elemento durante la animación en este caso en el plano cartesiano se moverá en sentido de las Y*/
+@keyframes spin {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        transform: translateY(-100%) rotate(-500deg);
+    }
+}
+
